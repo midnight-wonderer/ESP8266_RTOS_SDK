@@ -15,6 +15,8 @@
 #ifndef ESP_EVENT_BASE_H_
 #define ESP_EVENT_BASE_H_
 
+#include <stdint.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
