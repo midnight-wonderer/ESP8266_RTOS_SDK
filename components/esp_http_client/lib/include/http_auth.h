@@ -16,6 +16,8 @@
 #ifndef _HTTP_BASIC_AUTH_H_
 #define _HTTP_BASIC_AUTH_H_
 
+#include <stdint.h>
+
 /**
  * HTTP Digest authentication data
  */
