@@ -14,11 +14,14 @@
 #ifndef __ESP32_FLASH_ENCRYPT_H
 #define __ESP32_FLASH_ENCRYPT_H
 
+#include "sdkconfig.h"
 #include <stdbool.h>
 #include "esp_attr.h"
 #include "esp_err.h"
 #include "esp_spi_flash.h"
+#ifdef CONFIG_IDF_TARGET_ESP32
 #include "soc/efuse_reg.h"
+#endif
 
 /**
  * @file esp_partition.h
@@ -34,6 +37,7 @@
  * @return true if flash encryption is enabled.
  */
 static inline /** @cond */ IRAM_ATTR /** @endcond */ bool esp_flash_encryption_enabled(void) {
+#ifdef CONFIG_IDF_TARGET_ESP32
     uint32_t flash_crypt_cnt = REG_GET_FIELD(EFUSE_BLK0_RDATA0_REG, EFUSE_RD_FLASH_CRYPT_CNT);
     /* __builtin_parity is in flash, so we calculate parity inline */
     bool enabled = false;
@@ -44,6 +48,9 @@ static inline /** @cond */ IRAM_ATTR /** @endcond */ bool esp_flash_encryption_e
         flash_crypt_cnt >>= 1;
     }
     return enabled;
+#else
+    return false;
+#endif
 }
 
 /* @brief Update on-device flash encryption

@@ -13,6 +13,7 @@
 // limitations under the License.
 
 #pragma once
+#include <stdbool.h>
 #include "esp_flash_data_types.h"
 
 /// Type of hold a GPIO in low state

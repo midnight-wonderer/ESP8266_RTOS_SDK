@@ -14,7 +14,11 @@
 #ifndef _ESP_EFUSE_H
 #define _ESP_EFUSE_H
 
+#include "sdkconfig.h"
+
+#ifdef CONFIG_IDF_TARGET_ESP32
 #include "soc/efuse_reg.h"
+#endif
 
 #ifdef __cplusplus
 extern "C" {
