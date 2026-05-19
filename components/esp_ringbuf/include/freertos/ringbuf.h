@@ -15,6 +15,8 @@
 #ifndef FREERTOS_RINGBUF_H
 #define FREERTOS_RINGBUF_H
 
+#include "freertos/FreeRTOS.h"
+
 #ifndef INC_FREERTOS_H
 	#error "include FreeRTOS.h" must appear in source files before "include ringbuf.h"
 #endif
