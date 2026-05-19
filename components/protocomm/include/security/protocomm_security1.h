@@ -14,7 +14,7 @@
 
 #pragma once
 
-#include <protocomm_security.h>
+#include "protocomm_security.h"
 
 #ifdef __cplusplus
 extern "C" {

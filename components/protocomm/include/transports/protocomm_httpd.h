@@ -14,7 +14,8 @@
 
 #pragma once
 
-#include <protocomm.h>
+#include <stdbool.h>
+#include "../common/protocomm.h"
 
 #define PROTOCOMM_HTTPD_DEFAULT_CONFIG() {   \
     .port           = 80,                    \

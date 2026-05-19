@@ -14,7 +14,7 @@
 
 #pragma once
 
-#include <protocomm_security.h>
+#include "../security/protocomm_security.h"
 #include <esp_err.h>
 
 #ifdef __cplusplus
