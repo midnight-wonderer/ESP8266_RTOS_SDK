@@ -16,6 +16,10 @@
 #ifndef __ESP_WIFI_CRYPTO_TYPES_H__
 #define __ESP_WIFI_CRYPTO_TYPES_H__
 
+#include <stdint.h>
+#include <stddef.h>
+#include <stdbool.h>
+
 /* This is an internal API header for configuring the implementation used for WiFi cryptographic
    operations.
 
