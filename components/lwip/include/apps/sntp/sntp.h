@@ -15,6 +15,10 @@
 #ifndef __SNTP_H__
 #define __SNTP_H__
 
+#include <stdint.h>
+#include <stdbool.h>
+#include <sys/time.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
