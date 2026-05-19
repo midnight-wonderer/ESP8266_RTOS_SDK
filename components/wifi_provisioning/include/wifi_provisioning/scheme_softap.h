@@ -14,8 +14,8 @@
 
 #pragma once
 
-#include <protocomm.h>
-#include <protocomm_httpd.h>
+#include "../../../protocomm/include/common/protocomm.h"
+#include "../../../protocomm/include/transports/protocomm_httpd.h"
 
 #include "wifi_provisioning/manager.h"
 

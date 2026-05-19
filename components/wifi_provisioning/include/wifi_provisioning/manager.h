@@ -14,7 +14,7 @@
 
 #pragma once
 
-#include <protocomm.h>
+#include "../../../protocomm/include/common/protocomm.h"
 
 #include "esp_event.h"
 #include "wifi_provisioning/wifi_config.h"
