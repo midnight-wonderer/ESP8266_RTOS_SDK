@@ -16,6 +16,8 @@
 
 #include "sdkconfig.h"
 #include <stdbool.h>
+#include <stddef.h>
+#include "esp_heap_caps.h"
 
 #ifdef __cplusplus
 extern "C" {
