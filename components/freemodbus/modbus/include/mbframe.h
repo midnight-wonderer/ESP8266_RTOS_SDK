@@ -32,6 +32,7 @@
 #define _MB_FRAME_H
 
 #include "port.h"
+#include "mb.h"
 
 #ifdef __cplusplus
 PR_BEGIN_EXTERN_C

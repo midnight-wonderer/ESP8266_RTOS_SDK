@@ -32,6 +32,7 @@
 #define _MB_PORT_H
 
 #include "mbconfig.h"   // for options
+#include "port.h"
 
 #ifdef __cplusplus
 PR_BEGIN_EXTERN_C
