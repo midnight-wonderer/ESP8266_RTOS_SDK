@@ -15,6 +15,10 @@
 #ifndef WPABUF_H
 #define WPABUF_H
 
+#include <stdint.h>
+#include <stddef.h>
+#include "../../src/utils/common.h"
+
 /*
  * Internal data structure for wpabuf. Please do not touch this directly from
  * elsewhere. This is only defined in header file to allow inline functions
