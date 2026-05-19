@@ -15,6 +15,8 @@
 #ifndef _SSL_H_
 #define _SSL_H_
 
+#include <stddef.h>
+
 #ifdef __cplusplus
  extern "C" {
 #endif
