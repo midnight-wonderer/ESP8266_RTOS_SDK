@@ -20,6 +20,8 @@ extern "C" {
 
 #include <tcpip_adapter.h>
 #include "esp_event.h"
+#include "lwip/ip_addr.h"
+#include "lwip/ip6_addr.h"
 
 #define MDNS_TYPE_A                 0x0001
 #define MDNS_TYPE_PTR               0x000C
@@ -344,7 +346,9 @@ esp_err_t mdns_query_a(const char * host_name, uint32_t timeout, ip4_addr_t * ad
  *     - ESP_ERR_NO_MEM         memory error
  *     - ESP_ERR_INVALID_ARG    parameter error
  */
+#if LWIP_IPV6
 esp_err_t mdns_query_aaaa(const char * host_name, uint32_t timeout, ip6_addr_t * addr);
+#endif
 
 /**
  * @brief   System event handler
