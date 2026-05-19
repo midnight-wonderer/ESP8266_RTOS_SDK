@@ -17,13 +17,27 @@
 import argparse
 import os
 import sys
+import warnings
 
 try:
-    import pkg_resources
+    import importlib.metadata
+except ImportError:
+    importlib = None
+
+try:
+    import packaging.requirements
+except ImportError:
+    packaging = None
+
+try:
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", category=DeprecationWarning)
+        import pkg_resources
 except Exception:
-    print('pkg_resources cannot be imported probably because the pip package is not installed and/or using a '
-          'legacy Python interpreter. Please refer to the Get Started section of the ESP-IDF Programming Guide for '
-          'setting up the required packages.')
+    pkg_resources = None
+
+if pkg_resources is None and packaging is None:
+    print('Neither pkg_resources nor packaging can be imported. Please install the "packaging" library (e.g., pip install packaging).')
     sys.exit(1)
 
 
@@ -55,9 +69,34 @@ if __name__ == "__main__":
     with open(args.requirements) as f:
         for line in f:
             line = line.strip()
-            try:
-                pkg_resources.require(line)
-            except Exception:
+            if not line or line.startswith('#'):
+                continue
+            line = line.split('#')[0].strip()
+            if not line:
+                continue
+
+            satisfied = False
+            # Try using modern packaging + importlib.metadata first
+            if packaging is not None and importlib is not None:
+                try:
+                    req = packaging.requirements.Requirement(line)
+                    try:
+                        ver = importlib.metadata.version(req.name)
+                        satisfied = (ver in req.specifier)
+                    except importlib.metadata.PackageNotFoundError:
+                        satisfied = False
+                except Exception:
+                    pass
+
+            # Fallback: Using traditional pkg_resources
+            if not satisfied and pkg_resources is not None:
+                try:
+                    pkg_resources.require(line)
+                    satisfied = True
+                except Exception:
+                    pass
+
+            if not satisfied:
                 not_satisfied.append(line)
 
     if len(not_satisfied) > 0:
